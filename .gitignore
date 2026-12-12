@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+.venv-*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# IDE settings
+.vscode/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local upstream reference material. The application uses the seven primary CSVs.
+/data/acdoca_actuals.csv
+/data/aggregate_revenue_results.csv
+/data/reference_outputs/
