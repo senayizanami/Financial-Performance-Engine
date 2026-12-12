@@ -2,6 +2,8 @@
 
 **An Interactive Business Intelligence and Decision Support Application**
 
+**[Open the live Streamlit demo](https://financial-performance-engine-dlpzmnoaqmtbnymxldty9e.streamlit.app)**
+
 Finance and business teams need to understand where results diverge from plan, what the current outlook implies for profitability, and how much performance must change to reach a target. This application connects those decisions in one workflow. Finance business partners, business-unit leaders, and commercial or product managers can review the P&L, investigate variance drivers, assess an independent forecast, and test the assumptions behind a margin or break-even target.
 
 This independent portfolio project uses externally sourced, synthetic SAP-structured financial data. It does not represent actual company performance.
@@ -9,8 +11,6 @@ This independent portfolio project uses externally sourced, synthetic SAP-struct
 ## Application preview
 
 ![Executive Overview showing Germany FY2025 performance against Budget, with revenue and operating profit trends](docs/screenshots/executive_overview.png)
-
-**Public Streamlit demo** · Pending deployment.
 
 The other four views are shown here. [Financial Performance](docs/screenshots/financial_performance.png) · [Cost & Variance Analysis](docs/screenshots/cost_variance_analysis.png) · [Forecasting & Model Evaluation](docs/screenshots/forecasting_model_evaluation.png) · [Scenario & Decision Support](docs/screenshots/scenario_decision_support.png)
 
@@ -60,7 +60,7 @@ The loader preserves SAP identifiers and validates join cardinality. The financi
 
 **Stack** · CPython 3.13, pandas, NumPy, Streamlit, and Plotly. pytest runs the automated checks, and Git is used for version control.
 
-Once the initial GitHub release is available, clone it and run these commands from a POSIX shell. For an existing checkout, start with the virtual environment commands.
+Clone the repository and run these commands from a POSIX shell. For an existing checkout, start with the virtual environment commands.
 
 ```bash
 git clone https://github.com/senayizanami/Financial-Performance-Engine.git
@@ -83,7 +83,7 @@ python -B -m pytest -q -p no:cacheprovider
 
 ## Validation and limitations
 
-The release audit reconciled 648 raw-source reporting rows, independently checked forecast errors and scenario targets, and confirmed 48 passing tests on both the clean Python 3.13 candidate and the original Python 3.15 environment. All five pages were checked in Chrome at desktop and narrow widths. [Release validation](RELEASE_VALIDATION.md)
+The release audit reconciled 648 raw-source reporting rows, independently checked forecast errors and scenario targets, and confirmed 48 passing tests on both the clean Python 3.13 candidate and the original Python 3.15 environment. All five pages were checked in Chrome at desktop and narrow widths. The project owner also smoke-tested the deployed app, including all five pages, company filters, and CSV export. [Release validation](RELEASE_VALIDATION.md)
 
 EBITDA and operating profit use the available account categories. Filtered results describe only the selected postings. The annual forecasting holdout has one origin, and operating-profit errors are substantially higher than revenue errors. Scenario outputs quantify conditional accounting effects. They do not establish probabilities, business causes, or operational feasibility.
 

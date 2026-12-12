@@ -1,7 +1,7 @@
 # Release validation
 
 **Audit date** · 11 December 2026\
-**Result** · The local release candidate passed. A first authorized GitHub release and a hosted smoke test belong to phase 7.
+**Result** · The local release candidate passed. The project owner deployed the app to Streamlit Community Cloud and completed the manual cloud smoke tests.
 
 ## Audit scope and corrections
 
@@ -36,22 +36,23 @@ An independent monthly calculation reproduced all **18 company/preset/COGS-mode*
 | Local startup | Clean candidate started on loopback with Streamlit 1.68.0 and served the dashboard in Chrome. |
 | Browser | All five pages rendered at desktop width and 430 CSS pixels. Scenario result, sensitivity and target tabs rendered. Dragging within monthly revenue preserved the axis and reset remained available. Narrow layouts stack cards and scroll wide tables horizontally. |
 | Interaction and exports | Automated dashboard coverage includes all company currencies, the four reporting period types, organizational filtering, scenario comparisons, absence of comparison data, fixed forecasting period, horizon selection, custom scenario controls, sensitivity, targets, reset and CSV values. |
-| Linux package availability | All 34 pinned runtime distributions downloaded as compatible CPython 3.13 Linux x86_64 wheels. A Linux runtime and the actual hosted instance were outside this local audit. |
+| Linux package availability | All 34 pinned runtime distributions downloaded as compatible CPython 3.13 Linux x86_64 wheels. The local audit checked Linux wheel availability. The hosted app was verified separately through the manual checks below. |
 
-The production manifest pins Streamlit 1.68.0, Plotly 7.2.0, pandas 3.1.2, NumPy 2.5.5 and their resolved runtime dependencies. The development manifest adds pytest 9.2.0 and its additional dependencies. The clean environment was installed from PyPI, then verified against both complete manifests. The existing `.venv` was preserved. Use Python **3.13** explicitly in Community Cloud Advanced settings because its documented default is 3.12. Community Cloud runs on Linux. [Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Dependency guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) · [CPython support table](https://devguide.python.org/versions/)
+The production manifest pins Streamlit 1.68.0, Plotly 7.2.0, pandas 3.1.2, NumPy 2.5.5 and their resolved runtime dependencies. The development manifest adds pytest 9.2.0 and its additional dependencies. The clean environment was installed from PyPI, then verified against both complete manifests. The existing `.venv` was preserved. For a new deployment, select Python **3.13** in Community Cloud Advanced settings to match the validated release target. Community Cloud runs on Linux. [Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Dependency guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) · [CPython support table](https://devguide.python.org/versions/)
 
 ## Data provenance and repository hygiene
 
 All 33 non-hidden local input and reference files matched the pinned v1.1.2 upstream archive by SHA-256. Zenodo confirms Ajay Kumar and Utkarsh Khaire, version DOI `10.5281/zenodo.22703035`, and the CC BY 4.0 data license. The seven runtime files are unchanged and documented with attribution and the preserved notice. The external benchmarks and paper artifacts are Git-ignored along with the redundant classic FI extract. Upstream code is MIT-licensed and is absent from the candidate. Keep reference artifacts out of any upload unless their specific terms are confirmed. [Data sources and attribution](DATA_SOURCES.md)
 
-The local branch is `main`, with no commit or staged files. Remote `origin` points to the project's GitHub repository. The configured upstream is `origin/main`, marked `[gone]` by local Git. This is the local tracking status. The release-candidate inventory excludes virtual environments, caches, system metadata, workspace secrets, the duplicate CSV and external reference outputs. Temporary testing and browser files were kept outside the workspace.
+The public repository uses the `main` branch. The published file inventory excludes internal development documents, virtual environments, caches, system metadata, workspace secrets, the duplicate CSV and external reference outputs. Temporary testing and browser files were kept outside the workspace. [Public GitHub repository](https://github.com/senayizanami/Financial-Performance-Engine)
 
-## Remaining release decisions
+## Streamlit Community Cloud verification
 
-**Release blockers before sharing the hosted app**
+The project owner deployed the application and manually confirmed that the public demo opened without authentication. The owner opened Executive Overview, Financial Performance, Cost & Variance Analysis, Forecasting & Model Evaluation, and Scenario & Decision Support, exercised the company filters, and downloaded a CSV. The visual review found no apparent errors. These checks were performed by the owner on the hosted app. The automated test results above refer to the local release audit. [Live Streamlit demo](https://financial-performance-engine-dlpzmnoaqmtbnymxldty9e.streamlit.app)
 
-- Obtain explicit publication authorization and verify the destination repository and branch in phase 7.
-- After an authorized deployment, verify the hosted Python 3.13 environment and run a smoke check before sharing the live URL. The current evidence covers local execution and Linux wheel availability.
+The owner checked the exported Germany FY2025 P&L against the previously validated reference figures, including revenue, EBITDA, operating profit, operating margin, and budget variances. The raw CSV displayed minor floating-point precision artifacts that were immaterial to the reconciliation and required no release change. [Financial validation](FINANCIAL_VALIDATION.md)
+
+## Remaining release considerations
 
 **Recommended improvements**
 
